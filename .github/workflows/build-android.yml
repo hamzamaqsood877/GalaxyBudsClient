@@ -21,11 +21,11 @@ jobs:
       - name: Install .NET Android Workload
         run: dotnet workload install android
 
-      - name: Restore & Build Android APK
-        run: dotnet publish GalaxyBudsClient.Android/GalaxyBudsClient.Android.csproj -c Release
+      - name: Build arm64 Android APK
+        run: dotnet publish GalaxyBudsClient.Android/GalaxyBudsClient.Android.csproj -c Release -p:RuntimeIdentifier=android-arm64
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: GalaxyBudsClient-Android-APK
-          path: GalaxyBudsClient.Android/bin/Release/**/*-Signed.apk
+          name: GalaxyBudsClient-arm64-APK
+          path: GalaxyBudsClient.Android/bin/Release/**/publish/*-Signed.apk
