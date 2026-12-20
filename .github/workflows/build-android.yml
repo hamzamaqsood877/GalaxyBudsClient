@@ -1,0 +1,31 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+          include-prerelease: true
+
+      - name: Install .NET Android Workload
+        run: dotnet workload install android
+
+      - name: Build Android APK
+        run: dotnet publish GalaxyBudsClient.Android/GalaxyBudsClient.Android.csproj -c Release -f net11.0-android
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GalaxyBudsClient-Android-APK
+          path: GalaxyBudsClient.Android/bin/Release/**/*-Signed.apk
